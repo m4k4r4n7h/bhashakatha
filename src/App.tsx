@@ -151,9 +151,15 @@ export function App() {
   const applyControl = (mutator: (control: ControlState) => ControlState, broadcast = true) => {
     const stamp = new Date().toISOString();
     const control = { ...mutator(stateRef.current.control), updatedAt: stamp };
-    const next = { ...stateRef.current, control };
-    stateRef.current = next;
-    setState(next);
+    // Keep the ref's control fresh for back-to-back calls in one tick, then
+    // merge into the *latest* React state so pending case/entity updates
+    // (which use plain setState) are never dropped.
+    stateRef.current = { ...stateRef.current, control };
+    setState((current) => {
+      const next = { ...current, control };
+      stateRef.current = next;
+      return next;
+    });
     if (broadcast && endpoint) {
       void pushControl(endpoint, control).then((remote) => {
         setServerStatus('online');

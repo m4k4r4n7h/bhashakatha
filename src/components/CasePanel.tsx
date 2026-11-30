@@ -158,7 +158,10 @@ export function CasePanel(props: CasePanelProps) {
               <div className="extract-bar">
                 <div>
                   <strong>STRUCTURED EXTRACTION</strong>
-                  <p className="helper">Every fact keeps its exact quote anchor in the speaker transcript.</p>
+                  <p className="helper">
+                    Every fact keeps its exact quote anchor in the speaker transcript.
+                    {props.llmConfigured ? '' : ' LLM key not set — the offline parser is active.'}
+                  </p>
                 </div>
                 <div className="heading-actions">
                   <button type="button" className="btn" disabled={props.busy !== null || !props.extractionAllowed} onClick={() => props.onExtract(false)}>

@@ -5,7 +5,9 @@ import path from 'node:path';
 const port = Number(process.env.PORT ?? 8787);
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
-const statePath = path.join(root, 'server', 'control-state.json');
+const statePath = process.env.CONTROL_STATE_PATH
+  ? path.resolve(root, process.env.CONTROL_STATE_PATH)
+  : path.join(root, 'server', 'control-state.json');
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',

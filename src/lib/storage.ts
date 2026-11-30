@@ -10,18 +10,20 @@ export interface StoredState {
   control: ReturnType<typeof defaultControl>;
 }
 
-const meta = import.meta as ImportMeta & { env: Record<string, string | undefined> };
-
 export function defaultSettings(): AppSettings {
+  // Access `import.meta.env.*` directly (no alias) so Vite can statically
+  // replace each value at build time. Aliasing `import.meta` leaves the
+  // access untouched in production bundles, where `import.meta.env` is
+  // undefined and the app would crash before rendering.
   return {
     llm: {
-      provider: meta.env.VITE_LLM_PROVIDER === 'gemini' ? 'gemini' : 'openai',
-      endpoint: meta.env.VITE_LLM_ENDPOINT ?? 'https://api.openai.com/v1',
-      model: meta.env.VITE_LLM_MODEL ?? 'gpt-4o-mini',
-      apiKey: meta.env.VITE_LLM_API_KEY ?? ''
+      provider: import.meta.env.VITE_LLM_PROVIDER === 'gemini' ? 'gemini' : 'openai',
+      endpoint: import.meta.env.VITE_LLM_ENDPOINT ?? 'https://api.openai.com/v1',
+      model: import.meta.env.VITE_LLM_MODEL ?? 'gpt-4o-mini',
+      apiKey: import.meta.env.VITE_LLM_API_KEY ?? ''
     },
     control: {
-      endpoint: meta.env.VITE_CONTROL_ENDPOINT ?? '',
+      endpoint: import.meta.env.VITE_CONTROL_ENDPOINT ?? '',
       currentUserId: ''
     }
   };
