@@ -1,0 +1,43 @@
+# BhashaKatha — one-command start
+#
+#   docker compose up --build
+#
+# Then open http://localhost:3000
+#
+# Works with no .env file and no API keys. To enable optional features,
+# copy .env.example to .env before starting (see the notes below).
+
+services:
+  bhashakatha:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Optional: "/" makes the bundled server sync users/chat/logs
+        # across devices on this origin. Empty = local-only mode.
+        VITE_CONTROL_ENDPOINT: ${VITE_CONTROL_ENDPOINT:-}
+    image: bhashakatha:local
+    container_name: bhashakatha
+    ports:
+      # Host 3000 -> container 3000. Open http://localhost:3000
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      CONTROL_STATE_PATH: /data/control-state.json
+    volumes:
+      # Persists the optional shared control state across restarts.
+      - bhashakatha-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  bhashakatha-data:

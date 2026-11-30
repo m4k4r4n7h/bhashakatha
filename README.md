@@ -21,6 +21,47 @@ Built from a single TypeScript codebase that compiles to both a static web app a
 
 ---
 
+## Quick Start (Docker — one command)
+
+The whole app (web UI + optional control server) runs from a single container. No API keys and no `.env` file are required.
+
+### Prerequisites
+
+- Docker Desktop (or Docker Engine + Compose v2)
+
+### Start
+
+```
+docker compose up --build
+```
+
+Open **[http://localhost:3000](http://localhost:3000)**.
+
+On first launch, enroll a local profile (name + language), then click **LOAD SAMPLE RURAL DISPUTE** to see a complete two-speaker demo case. Everything works offline; the built-in rule engine extracts facts without any API key.
+
+### Stop
+
+```
+docker compose down
+```
+
+Shared control state (users, groups, chat, logs) is stored in the `bhashakatha-data` volume and survives restarts. Remove it with `docker compose down -v`.
+
+### Optional configuration
+
+Copy `.env.example` to `.env` and rebuild to change defaults:
+
+```
+cp .env.example .env
+docker compose up --build
+```
+
+- `VITE_CONTROL_ENDPOINT=/` turns on same-origin multi-device sync using the bundled server.
+- Live LLM extraction is optional. Enter the endpoint, model and key in the in-app **SETTINGS** dialog — those values stay on the device. Without a key, the offline rule engine runs and the UI shows a “key not set” hint.
+- Advanced: the `VITE_LLM_*` build args in the `Dockerfile` can bake an LLM configuration into the static bundle.
+
+---
+
 ## Quick Start (Web)
 
 ### Prerequisites
