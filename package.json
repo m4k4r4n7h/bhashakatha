@@ -1,0 +1,38 @@
+{
+  "name": "bhashakatha",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Voice-first oral history and land-memory brief generator for rural Indian property clarity",
+  "scripts": {
+    "dev": "vite --host",
+    "web": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "lint": "tsc --noEmit",
+    "android": "npm run build && npx cap sync android && npm run clean:android && npx cap open android",
+    "android:apk": "npm run build && npx cap sync android && npm run clean:android && cd android && ./gradlew assembleDebug",
+    "cap:add": "npx cap add android && npm run clean:android",
+    "clean:android": "node scripts/strip-comments.mjs",
+    "server": "node server/index.mjs",
+    "console": "npm run build && node server/index.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^6.0.1",
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/preferences": "^6.0.3",
+    "@capacitor/share": "^6.0.3",
+    "idb": "^8.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "@types/react": "^18.3.27",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
