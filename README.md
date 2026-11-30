@@ -1,152 +1,188 @@
-# BhashaKatha — भाषाकथा
 
-Voice-first oral history and land-memory brief generator for rural Indian property clarity. One TypeScript codebase builds a static web app and an Android APK. No cloud service, account, or API key is required for the full offline workflow.
+# BhashaKatha (भाषाकथा)
 
-## What it does
+**Voice-first oral history and land-memory brief generator for rural Indian property disputes.**
 
-- Registers cases with generated IDs such as `BK-1998-04`, village, taluk and district.
-- Stores multiple stakeholder accounts with speaker name, role and language tag (Hindi, Kannada, Hinglish, English).
-- Accepts direct Wispr Flow dictation in a large recessed field, Web Speech API input in Chrome, or native Android speech recognition through the microphone button.
-- Preserves the raw transcript verbatim and shows a separate normalized punctuation view.
-- Extracts people, kinship terms, years and eras, physical landmarks, acreage/share claims, water/borewell schedules and events. Every fact keeps an exact quote and character offset.
-- Uses a deterministic rule engine offline, or an OpenAI/Gemini-compatible structured JSON endpoint when configured.
-- Compares two accounts across land share, boundary landmarks, water rights and event timeline, classifying each row as ALIGNED, DISCREPANCY or NEEDS CLARIFICATION with an objective, non-legal summary.
-- Generates a bilingual English + Hindi/Kannada Pre-Mediation Clarity Brief with an event table, review checklist, quote index and a prominent non-advice banner.
-- Prints to PDF from the browser or Android WebView, shares through the native Android share sheet, and exports a standalone HTML ledger sheet.
-- Enrolls every installer with a name, role, language and village on first launch. The first user on an installation becomes the administrator.
-- Includes a separate old-school Admin Control Console for user registry, groups, permissions, suspension, theme changes, chat rooms, live voice status, application logs, global notices and full JSON/text export.
-- Works locally on one device with no server, or points every install at one optional control server so a single dashboard can manage all users across devices.
+Built from a single TypeScript codebase that compiles to both a static web app and an Android APK, with full offline functionality out of the box.
 
-## Quick start on Web
+## Core Features
 
-Requirements: Node.js 18+ and npm.
+- **Case & Speaker Intake:** Logs cases with generated IDs (`BK-1998-04`), village, taluk, and district, alongside multiple speaker accounts (Hindi, Kannada, Hinglish, English).
+
+- **Voice Capture:** Works with Wispr Flow dictation, Chrome's Web Speech API, or native Android speech-to-text, storing verbatim transcripts alongside a normalized punctuation view.
+
+- **Fact Extraction:** Pulls out people, kinship terms, years/eras, physical landmarks, acreage claims, and water schedules—linking every item to its exact quote and character offset. Runs offline via a deterministic rule engine, with optional OpenAI/Gemini structured JSON support.
+
+- **Side-by-Side Comparison:** Compares accounts across land share, landmarks, water rights, and timelines, tagging items as `ALIGNED`, `DISCREPANCY`, or `NEEDS CLARIFICATION` without making legal rulings.
+
+- **Bilingual Clarity Brief:** Generates a print-ready English + Hindi/Kannada pre-mediation summary with an event table, review checklist, quote index, and PDF/HTML export.
+
+- **Local & Multi-Device Admin Console:** Includes first-launch user enrollment and an admin console for managing users, groups, permissions, themes, chat, live recording status, and logs—either locally on one device or synced across installs via an optional Node server.
+
+---
+
+## Quick Start (Web)
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
 npm install
+```
+
+### Run the Development Server
+
+```bash
 npm run web
 ```
 
-Open `http://localhost:5173`. Click **LOAD SAMPLE RURAL DISPUTE** to see a complete two-speaker case with extracted facts, comparison results and a printable brief.
+Open [http://localhost:5173](http://localhost:5173) in your browser and click **LOAD SAMPLE RURAL DISPUTE** to load a complete two-speaker demo case.
 
-Production static bundle:
+### Build the Static Production Bundle
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The generated `dist/` folder is a plain static site and can be deployed to any static host.
+---
 
-## Android APK build
+## Android APK Build
 
-Requirements: Android Studio with Android SDK 34, JDK 17, and an Android device or emulator for testing. The Gradle wrapper is committed, so no global Gradle install is needed.
+### Prerequisites
+
+- Android Studio (SDK 34)
+- JDK 17
+- Android device or emulator
+- Node.js 18+
+- npm
+
+### Build the APK
 
 ```bash
 npm install
 npm run android:apk
 ```
 
-The debug APK is written to:
+**Output APK path:**
 
 ```text
 android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-To open the native project in Android Studio instead:
+### Open in Android Studio
 
 ```bash
 npm run android
 ```
 
-If the `android/` folder is ever removed, regenerate it with `npm run cap:add`, then run `npm run android:apk`. The `android:apk` and `android` scripts always run `npx cap sync android` first, which copies the latest web bundle into the native project and refreshes plugin Gradle files. `npm run clean:android` then strips generated Android config comments so the committed platform stays comment-free.
+If the `android/` directory is removed, restore it using:
 
-### Native permissions
+```bash
+npm run cap:add
+```
 
-`android/app/src/main/AndroidManifest.xml` declares `INTERNET` for optional LLM and control-server calls, `RECORD_AUDIO` for microphone capture, and `usesCleartextTraffic` for plain-HTTP LAN control endpoints. Android grants the microphone permission at runtime on first recording.
+Both build scripts automatically sync the latest web bundle via `npx cap sync android` and run `npm run clean:android`.
 
-## Admin control console
+---
 
-Open **ADMIN CONSOLE** in the top action bar. Non-admin users see **MY PROFILE** instead. The console has six rectangular sections:
+## Optional Live LLM Extraction
 
-- **OVERVIEW** — user, group, log and live-recording counts; theme switcher; global notice; sync, export and reset actions.
-- **USER REGISTRY** — add users, assign groups and roles, suspend or activate accounts, and toggle record/chat/extract/admin permissions.
-- **GROUPS** — create and delete field groups; deleting a group unassigns its members.
-- **CHAT ROOM** — send channel messages and system broadcasts; messages are stored in the same local/shared control state.
-- **VOICE STATUS** — shows who is recording, when it started, duration and case/speaker context, with an administrator stop-all action.
-- **APPLICATION LOGS** — filter by level or text, export a plain-text log file, and clear the archive.
+No API key is needed for offline extraction.
 
-Available themes are **Gingerbread Classic**, **Night Shift** and **High-Contrast Ledger**. Theme changes are stored in the control state and pushed to connected clients.
+To enable live LLM parsing, copy `.env.example` to `.env` and configure the following variables:
 
-Suspended accounts cannot create cases, extract facts, record voice or open the admin console. Permission toggles are enforced in the field app, not just displayed in the dashboard.
+```env
+VITE_LLM_PROVIDER=openai
+VITE_LLM_ENDPOINT=https://api.openai.com/v1
+VITE_LLM_MODEL=gpt-4o-mini
+VITE_LLM_API_KEY=your_key_here
+```
 
-## Shared control server
+### Gemini Configuration
 
-Single-device mode needs no server. To manage users across installs, start the included zero-dependency Node server:
+For Gemini endpoints, use:
+
+```env
+VITE_LLM_PROVIDER=gemini
+VITE_LLM_ENDPOINT=https://generativelanguage.googleapis.com/v1beta
+VITE_LLM_MODEL=gemini-1.5-flash
+```
+
+You can also override these settings directly inside the in-app **SETTINGS** dialog.
+
+**Automatic Fallback:** If an API call fails, the application automatically falls back to the offline rule engine.
+
+---
+
+## Optional Shared Control Server
+
+To sync users, themes, and logs across multiple devices on a network, run the zero-dependency Node server:
 
 ```bash
 npm run console
 ```
 
-It serves the built web app and the control API at `http://localhost:8787`. For phones and other machines, use the host machine's LAN address instead of `localhost`.
-
-In the field app, open **SETTINGS** and set **Control endpoint** to that URL, or set `VITE_CONTROL_ENDPOINT` in `.env` before building. Every install should use the same endpoint. Clients poll every five seconds and push local control changes immediately. The server stores its state in `server/control-state.json`, which is gitignored.
-
-For Android builds using a plain HTTP LAN endpoint, the manifest already enables cleartext traffic. Prefer HTTPS for real deployments.
-
-Server endpoints:
+The server runs at:
 
 ```text
-GET  /api/health
-GET  /api/control
-POST /api/control
+http://localhost:8787
 ```
 
-## Optional LLM extraction
+For mobile devices, use your machine's LAN IP address instead of `localhost`.
 
-The offline parser works with no configuration. To use live structured JSON extraction, copy `.env.example` to `.env` and set:
+The server persists state to:
 
 ```text
-VITE_LLM_PROVIDER=openai
-VITE_LLM_ENDPOINT=https://api.openai.com/v1
-VITE_LLM_MODEL=gpt-4o-mini
-VITE_LLM_API_KEY=
+server/control-state.json
 ```
 
-For Gemini-compatible endpoints, set `VITE_LLM_PROVIDER=gemini`, an endpoint base such as `https://generativelanguage.googleapis.com/v1beta`, and a model such as `gemini-1.5-flash`.
+Configure the server URL in:
 
-You can also enter the same values in the in-app **SETTINGS** dialog; those values are saved locally on the device and override the environment defaults for that installation. If an LLM call fails or returns unusable output, the app automatically falls back to the offline parser and reports why.
+**SETTINGS → Control endpoint**
 
-## Architecture
+Alternatively, configure it through `.env`:
 
-```text
-src/
-  App.tsx                 orchestration, cases, control state, persistence, actions
-  types.ts                shared domain and control types
-  main.tsx                React mount
-  data/sampleCases.ts     realistic two-speaker code-switched sample
-  components/             action bar, tabs, field modules, admin console, dialogs
-  lib/storage.ts          IndexedDB adapter on web, Capacitor Preferences on native
-  lib/control.ts          users, groups, chat, logs, voice status, server sync
-  lib/exportFile.ts       Blob download on web, share sheet on Android
-  lib/normalize.ts        punctuation normalization, token and quote helpers
-  lib/extract.ts          deterministic Indian land-memory rule parser
-  lib/llm.ts              OpenAI/Gemini structured JSON adapter
-  lib/compare.ts          four-dimension cross-account classification
-  lib/brief.ts            plain-text and standalone HTML brief generators
-  lib/voice.ts            Web Speech API and native speech plugin adapter
-  lib/id.ts               IDs and case numbering
-  styles/theme.css        Gingerbread/Holo ledger visual system and themes
-  styles/print.css        one-page A4 print rules
-server/index.mjs          zero-dependency static host and control API
-android/                  committed Capacitor Android platform
+```env
+VITE_CONTROL_ENDPOINT=http://localhost:8787
 ```
 
-Data is stored as one local JSON state record: cases, speakers, extracted entities, settings and the control state containing users, groups, messages, logs and voice activity. On web it lives in IndexedDB; in the APK it lives in Capacitor Preferences backed by Android shared preferences. A control server is optional and only needed to manage users across multiple installs.
 
-## Design system
+---
 
-The interface deliberately uses 2010-era Android utility conventions: solid `#2B2B2B` title bar with a `#FF8800` accent rule, `#D4D0C8` window chrome, `#EFECE6` ledger paper, white recessed fields with 1px `#7A7A7A` borders, tactile beveled buttons, flat rectangular status badges, 13px compact type, monospace IDs/timestamps/quotes, and a fixed four-tab strip. No rounded pill cards, glassmorphism, soft shadows or gradient hero banners are used.
+## Key Capabilities
 
-## Safety note
+| Capability | Description |
+|---|---|
+| Case Management | Unique case IDs and location details |
+| Speaker Management | Multiple speakers and language support |
+| Voice Capture | Browser and native Android speech-to-text |
+| Offline Extraction | Deterministic rule-based fact extraction |
+| LLM Integration | Optional OpenAI and Gemini support |
+| Evidence Linking | Exact quotes and character offsets |
+| Account Comparison | Aligned, discrepancy, and clarification tags |
+| Clarity Brief | Bilingual pre-mediation documentation |
+| Export | PDF and HTML |
+| Admin Console | Users, groups, permissions, themes, and logs |
+| Multi-Device Sync | Optional Node.js control server |
+| Deployment | Static web app and Android APK |
 
-The brief is a documentation aid for mediators and paralegals. It records differences; it does not decide ownership or give legal advice. Every generated item requires human confirmation.
+---
+
+## Disclaimer
+
+BhashaKatha is a **pre-mediation documentation aid** designed for families, mediators, and paralegals.
+
+It records spoken statements, preserves oral histories, organizes land-related memories, and highlights discrepancies between different accounts.
+
+**BhashaKatha does not determine land ownership, establish legal rights, resolve property disputes, or provide legal advice.**
+
+All extracted facts, comparisons, and generated summaries should be reviewed and verified by the relevant people before being used in mediation or any legal process.
+
+---
+
+**BhashaKatha (भाषाकथा) — Preserving voices. Documenting memories. Clarifying land histories.**
