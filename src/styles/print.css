@@ -1,0 +1,78 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .brief-print,
+  .brief-print * {
+    visibility: visible !important;
+  }
+
+  .brief-print {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: 9pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .brief-banner {
+    font-size: 8pt !important;
+    padding: 4px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .brief-header h3 {
+    font-size: 12pt !important;
+  }
+
+  .brief-section {
+    margin-top: 8px !important;
+    break-inside: avoid;
+  }
+
+  .print-table {
+    font-size: 8pt !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    padding: 2px 3px !important;
+    border-color: #555 !important;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+  }
+
+  .badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .brief-footer {
+    margin-top: 8px !important;
+    font-size: 8pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
